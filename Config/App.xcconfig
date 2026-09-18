@@ -1,0 +1,17 @@
+// App.xcconfig — the only project-specific file in ios/. Written by bootstrap.sh; edit by hand
+// only to change a value (a new version, a new address). Never move these into App.xcodeproj.
+//
+// `//` starts a comment in an xcconfig, so a URL is written as https:/$()/host — the empty
+// `$()` keeps the two slashes apart and resolves to nothing at build time.
+
+PRODUCT_BUNDLE_IDENTIFIER = com.example.app
+DEVELOPMENT_TEAM =
+APP_DISPLAY_NAME = App
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 1
+WEB_HOST = app.example.com
+WEB_URL = https:/$()/app.example.com
+URL_SCHEME = app
+
+// Per-developer overrides (git-ignored): your DEVELOPMENT_TEAM, or a Rehearsal WEB_URL to test against.
+#include? "Local.xcconfig"

@@ -1,0 +1,5 @@
+Config/*
+App/Assets.xcassets/AppIcon.appiconset/*
+App/Assets.xcassets/LaunchIcon.imageset/*
+App/Assets.xcassets/LaunchBackground.colorset/*
+.template-notes/*
