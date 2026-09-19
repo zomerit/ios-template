@@ -50,12 +50,12 @@ window.sapilonNative = {
 }
 ```
 
-| Method         | Params                                                                     | Result                                       |
-| -------------- | -------------------------------------------------------------------------- | -------------------------------------------- |
-| `haptic`       | `{ kind: 'light' \| 'medium' \| 'heavy' \| 'success' \| 'warning' \| 'error' }` | `null`                                       |
-| `openExternal` | `{ url }` (http, https, mailto, tel, sms)                                  | `null`                                       |
-| `signIn`       | `{ authorizeUrl }`                                                         | `{ callbackUrl }` or `null` (carry on in page) |
-| `info`         | `{}`                                                                       | `{ platform, version, appVersion, build, webHost }` |
+| Method         | Params                                                                          | Result                                              |
+| -------------- | ------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `haptic`       | `{ kind: 'light' \| 'medium' \| 'heavy' \| 'success' \| 'warning' \| 'error' }` | `null`                                              |
+| `openExternal` | `{ url }` (http, https, mailto, tel, sms)                                       | `null`                                              |
+| `signIn`       | `{ authorizeUrl }`                                                              | `{ callbackUrl }` or `null` (carry on in page)      |
+| `info`         | `{}`                                                                            | `{ platform, version, appVersion, build, webHost }` |
 
 On the web side use the typed helpers in `@internal/lib` (`isNativeShell`, `haptic`,
 `openExternal`, `signInNatively`) — never `window.sapilonNative` directly in feature code. Every
