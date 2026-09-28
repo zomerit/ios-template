@@ -18,9 +18,9 @@ Swift only; no packages, no Node.
 ## Bootstrap
 
 ```bash
-IOS_BUNDLE_ID=com.acme.otopic IOS_DISPLAY_NAME="Otopic" IOS_WEB_HOST=web.otopic.com \
-IOS_URL_SCHEME=otopic IOS_TEAM_ID=8B8PQ86Z58 IOS_ICON=./icon-1024.png IOS_LAUNCH_COLOR='#ffffff' \
-  ./bootstrap.sh ~/projects/otopic-4925375d/ios
+IOS_BUNDLE_ID=com.acme.myapp IOS_DISPLAY_NAME="My App" IOS_WEB_HOST=web.myapp.example.com \
+IOS_URL_SCHEME=myapp IOS_TEAM_ID=ABCDE12345 IOS_ICON=./icon-1024.png IOS_LAUNCH_COLOR='#ffffff' \
+  ./bootstrap.sh ~/projects/my-app/ios
 ```
 
 Then open `ios/App.xcodeproj` in Xcode, pick your team if `IOS_TEAM_ID` was not given (or put

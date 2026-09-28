@@ -24,7 +24,7 @@ IOS_BUNDLE_ID=com.example.smoke IOS_DISPLAY_NAME="Smoke" IOS_WEB_HOST=smoke.exam
   IOS_URL_SCHEME=smoke IOS_LAUNCH_COLOR='#123456' "$ROOT/bootstrap.sh" "$TMP/ios" >/dev/null
 
 grep -q 'WEB_URL = https:/\$()/smoke.example.com' "$TMP/ios/Config/App.xcconfig" || { echo "  ✗ xcconfig WEB_URL not written with the \$() guard"; exit 1; }
-! grep -rq 'otopic\|example.app' "$TMP/ios/App" || { echo "  ✗ leftover placeholder text in App/"; exit 1; }
+! grep -rq 'acme\|example.app' "$TMP/ios/App" || { echo "  ✗ leftover placeholder text in App/"; exit 1; }
 
 echo "  Building for the iOS Simulator …"
 xcodebuild -project "$TMP/ios/App.xcodeproj" -scheme App \

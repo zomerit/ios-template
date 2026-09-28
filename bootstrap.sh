@@ -2,8 +2,8 @@
 # bootstrap.sh — install this template into a project's ios/ folder and write Config/App.xcconfig.
 #
 # Usage:
-#   IOS_BUNDLE_ID=com.acme.otopic IOS_DISPLAY_NAME="Otopic" IOS_WEB_HOST=web.otopic.com \
-#   IOS_URL_SCHEME=otopic [IOS_TEAM_ID=8B8PQ86Z58] [IOS_ICON=/path/icon-1024.png] \
+#   IOS_BUNDLE_ID=com.acme.myapp IOS_DISPLAY_NAME="My App" IOS_WEB_HOST=web.myapp.example.com \
+#   IOS_URL_SCHEME=myapp [IOS_TEAM_ID=ABCDE12345] [IOS_ICON=/path/icon-1024.png] \
 #   [IOS_LAUNCH_COLOR='#ffffff'] ./bootstrap.sh <target-dir>
 #
 # Required: IOS_BUNDLE_ID, IOS_DISPLAY_NAME, IOS_WEB_HOST, IOS_URL_SCHEME.
@@ -21,10 +21,10 @@ VERSION="$(git -C "$TMPL" describe --tags --exact-match 2>/dev/null || git -C "$
 fail() { echo "bootstrap: $*" >&2; exit 1; }
 require() { [[ -n "${!1:-}" ]] || fail "$1 is not set — $2"; }
 
-require IOS_BUNDLE_ID "the reverse-DNS bundle identifier, e.g. com.acme.otopic"
-require IOS_DISPLAY_NAME "the name under the icon, e.g. Otopic"
-require IOS_WEB_HOST "the host the app loads, e.g. web.otopic.com (no scheme, no path)"
-require IOS_URL_SCHEME "the app's link scheme, e.g. otopic"
+require IOS_BUNDLE_ID "the reverse-DNS bundle identifier, e.g. com.acme.myapp"
+require IOS_DISPLAY_NAME "the name under the icon, e.g. My App"
+require IOS_WEB_HOST "the host the app loads, e.g. web.myapp.example.com (no scheme, no path)"
+require IOS_URL_SCHEME "the app's link scheme, e.g. myapp"
 
 [[ "$IOS_BUNDLE_ID" =~ ^[A-Za-z0-9]+(\.[A-Za-z0-9-]+)+$ ]] || fail "IOS_BUNDLE_ID '$IOS_BUNDLE_ID' is not reverse-DNS (letters, digits, dots, hyphens)"
 [[ "$IOS_WEB_HOST" =~ ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$ ]] || fail "IOS_WEB_HOST '$IOS_WEB_HOST' must be a bare lowercase host name"
