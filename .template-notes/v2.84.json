@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": "v2.84",
+  "released": "2026-09-28",
+  "impact": "internal",
+  "title": "Updated Setup Example Values",
+  "summary": "The example app names and settings used in the setup guide have been replaced with clearer generic placeholders.",
+  "highlights": [
+    {
+      "kind": "improvement",
+      "text": "Setup instructions now use clearer generic example values instead of a specific app name."
+    }
+  ],
+  "breaking": []
+}
