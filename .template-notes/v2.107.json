@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "version": "v2.107",
+  "released": "2026-10-11",
+  "impact": "internal",
+  "title": "Safer template upgrades for teams",
+  "summary": "The upgrade process now protects any files your team has customized, keeping your changes intact instead of overwriting or deleting them during a template update.",
+  "highlights": [
+    {
+      "kind": "fix",
+      "text": "Your customized files are never overwritten or deleted during an upgrade"
+    },
+    {
+      "kind": "improvement",
+      "text": "Upgrades clearly flag which files were kept due to local changes"
+    },
+    {
+      "kind": "improvement",
+      "text": "Renamed template files now carry your edits forward to the new location"
+    }
+  ],
+  "breaking": []
+}
