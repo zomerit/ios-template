@@ -12,6 +12,8 @@ CURRENT_PROJECT_VERSION = 1
 WEB_HOST = app.example.com
 WEB_URL = https:/$()/app.example.com
 URL_SCHEME = app
+// Where the app's api answers on the web host — the native sign-in screen posts there (RFC 0135).
+API_PATH = /api
 
 // Per-developer overrides (git-ignored): your DEVELOPMENT_TEAM, or a Rehearsal WEB_URL to test against.
 #include? "Local.xcconfig"

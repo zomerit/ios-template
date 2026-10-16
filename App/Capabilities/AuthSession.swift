@@ -1,8 +1,8 @@
 import AuthenticationServices
 import UIKit
 
-/// `signIn` — the system sign-in sheet (RFC 0094 §5.6). The page hands over its authorize URL;
-/// the sheet runs the provider's flow with Safari's cookies and passkeys; when the provider
+/// "Sign in another way" — the system sign-in sheet (RFC 0094 §5.6; the fallback since RFC 0135
+/// §5.6). The page hands over its authorize URL; the sheet runs the provider's flow; when the provider
 /// redirects to `https://<webHost>/login-callback` (a universal link), the sheet closes and the
 /// callback URL goes back to the page, which redeems the code with the PKCE verifier it kept.
 ///
@@ -22,7 +22,9 @@ final class AuthSession: NSObject, ASWebAuthenticationPresentationContextProvidi
                 continuation.resume(returning: error == nil ? url : nil)
             }
             session.presentationContextProvider = self
-            session.prefersEphemeralWebBrowserSession = false // Safari's saved sign-ins are the point
+            // RFC 0135 §5.4 — ephemeral, so a provider cookie in Safari can't sign the previous
+            // person back in after they logged off in the app.
+            session.prefersEphemeralWebBrowserSession = true
             current = session
             if !session.start() {
                 current = nil

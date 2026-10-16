@@ -18,6 +18,11 @@ enum BridgeError: LocalizedError {
 final class NativeBridge: NSObject, WKScriptMessageHandler {
     static let handlerName = "sapilon"
 
+    /// What `sapilonNative.methods` lists — contract 2 (RFC 0135 §6.1).
+    nonisolated static let methods = [
+        "haptic", "openExternal", "signIn", "booting", "ready", "signedOut", "share", "requestReview", "info",
+    ]
+
     private weak var model: ShellModel?
 
     init(model: ShellModel) {
@@ -47,6 +52,7 @@ final class NativeBridge: NSObject, WKScriptMessageHandler {
     }
 
     private func dispatch(_ method: String, _ params: [String: Any]) async throws -> Any? {
+        guard let model else { throw BridgeError.unsupported }
         switch method {
         case "haptic":
             try Haptics.play(params["kind"] as? String ?? "")
@@ -61,16 +67,46 @@ final class NativeBridge: NSObject, WKScriptMessageHandler {
             guard let raw = params["authorizeUrl"] as? String, let url = URL(string: raw),
                   url.scheme?.lowercased() == "https"
             else { throw BridgeError.badParams }
-            guard let model, let callback = await model.auth.signIn(authorizeURL: url) else { return nil }
-            return ["callbackUrl": callback.absoluteString]
+            return await model.requestSignIn(authorizeURL: url)
+
+        case "booting":
+            model.pageIsBooting()
+            return nil
+
+        case "ready":
+            model.pageIsReady()
+            return nil
+
+        case "signedOut":
+            model.pageSignedOut()
+            return nil
+
+        case "listen":
+            guard let event = params["event"] as? String else { throw BridgeError.badParams }
+            model.pageListens(to: event)
+            return nil
+
+        case "share":
+            let completed = await Share.present(
+                url: (params["url"] as? String).flatMap(URL.init(string:)),
+                text: params["text"] as? String,
+                title: params["title"] as? String
+            )
+            return ["completed": completed]
+
+        case "requestReview":
+            Review.request()
+            return nil
 
         case "info":
             return [
                 "platform": "ios",
                 "version": AppConfig.bridgeVersion,
+                "methods": Self.methods,
                 "appVersion": AppConfig.appVersion,
                 "build": AppConfig.buildNumber,
                 "webHost": AppConfig.webHost,
+                "channel": await Channel.current(),
             ]
 
         default:
@@ -83,6 +119,15 @@ final class NativeBridge: NSObject, WKScriptMessageHandler {
               let outcomeJSON = String(data: outcomeData, encoding: .utf8)
         else { return }
         let script = "window.sapilonNative && window.sapilonNative._settle(\(BridgeScript.jsString(id)), \(outcomeJSON));"
+        webView.evaluateJavaScript(script)
+    }
+
+    /// Shell → page: delivers an event to the page's `on()` handlers.
+    static func emit(_ event: String, _ detail: [String: Any], in webView: WKWebView) {
+        guard let data = try? JSONSerialization.data(withJSONObject: detail),
+              let json = String(data: data, encoding: .utf8)
+        else { return }
+        let script = "window.sapilonNative && window.sapilonNative._emit(\(BridgeScript.jsString(event)), \(json));"
         webView.evaluateJavaScript(script)
     }
 }

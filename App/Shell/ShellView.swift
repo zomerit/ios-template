@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The web view, always mounted (its script handlers are registered once), with the launch
-/// and offline states layered on top while they apply.
+/// The web view, always mounted (its script handlers are registered once), with the launch,
+/// sign-in and offline screens layered on top while they apply.
 struct ShellView: View {
     let model: ShellModel
 
@@ -13,9 +13,12 @@ struct ShellView: View {
             switch model.phase {
             case .launching:
                 LaunchView()
+            case .signIn:
+                SignInFlowView(model: model.signIn)
+                    .transition(.opacity)
             case .offline(let message):
                 OfflineView(message: message) { model.reload() }
-            case .ready:
+            case .web:
                 EmptyView()
             }
         }

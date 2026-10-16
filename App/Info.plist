@@ -28,6 +28,8 @@
 		<key>UIImageRespectsSafeAreaInsets</key>
 		<true/>
 	</dict>
+	<key>ApiPath</key>
+	<string>$(API_PATH)</string>
 	<key>WebHost</key>
 	<string>$(WEB_HOST)</string>
 	<key>WebURL</key>

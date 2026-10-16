@@ -26,6 +26,10 @@ IOS_BUNDLE_ID=com.example.smoke IOS_DISPLAY_NAME="Smoke" IOS_WEB_HOST=smoke.exam
 grep -q 'WEB_URL = https:/\$()/smoke.example.com' "$TMP/ios/Config/App.xcconfig" || { echo "  ✗ xcconfig WEB_URL not written with the \$() guard"; exit 1; }
 ! grep -rq 'acme\|example.app' "$TMP/ios/App" || { echo "  ✗ leftover placeholder text in App/"; exit 1; }
 
+# RFC 0135 P2 — the sign-in screen hands the refresh cookie to the web view; it never reads one.
+! grep -rnE '[Cc]ookie[A-Za-z]*\.value' "$ROOT/App" || { echo "  ✗ Swift reads a cookie's value (RFC 0135 P2)"; exit 1; }
+grep -q 'API_PATH = /api' "$TMP/ios/Config/App.xcconfig" || { echo "  ✗ xcconfig API_PATH not written"; exit 1; }
+
 echo "  Building for the iOS Simulator …"
 xcodebuild -project "$TMP/ios/App.xcodeproj" -scheme App \
   -destination 'generic/platform=iOS Simulator' \
@@ -37,6 +41,7 @@ plist="$(find "$TMP/DerivedData/Build/Products" -name Info.plist -path '*App.app
 [[ -n "$plist" ]] || { echo "  ✗ built Info.plist not found"; exit 1; }
 [[ "$(/usr/libexec/PlistBuddy -c 'Print :WebURL' "$plist")" == "https://smoke.example.com" ]] || { echo "  ✗ WebURL did not resolve from the xcconfig"; exit 1; }
 [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist")" == "com.example.smoke" ]] || { echo "  ✗ bundle id did not resolve from the xcconfig"; exit 1; }
+[[ "$(/usr/libexec/PlistBuddy -c 'Print :ApiPath' "$plist")" == "/api" ]] || { echo "  ✗ ApiPath did not resolve from the xcconfig"; exit 1; }
 [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleURLTypes:0:CFBundleURLSchemes:0' "$plist")" == "smoke" ]] || { echo "  ✗ URL scheme did not resolve from the xcconfig"; exit 1; }
 
 echo "  ✓ ios-template builds from a bootstrapped copy"

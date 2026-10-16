@@ -30,6 +30,10 @@ final class WebNavigation: NSObject, WKNavigationDelegate, WKUIDelegate {
         decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
     ) {
         guard let url = navigationAction.request.url else { return decisionHandler(.allow) }
+        let isMainFrame = navigationAction.targetFrame?.isMainFrame ?? true
+        if isMainFrame, model?.allowsNavigation(to: url) == false {
+            return decisionHandler(.cancel)
+        }
         let scheme = url.scheme?.lowercased() ?? ""
 
         if scheme != "http", scheme != "https" {
@@ -67,5 +71,9 @@ final class WebNavigation: NSObject, WKNavigationDelegate, WKUIDelegate {
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
         model?.didFailLoad(error)
+    }
+
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        model?.webContentProcessDidTerminate()
     }
 }
