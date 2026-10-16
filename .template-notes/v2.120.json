@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "version": "v2.120",
+  "released": "2026-10-16",
+  "impact": "visible",
+  "title": "Native sign-in and sharing",
+  "summary": "The iOS app now has its own built-in sign-in screen, a share sheet, an App Store rating prompt, and better haptic feedback, replacing the previous browser-based sign-in approach.",
+  "highlights": [
+    {
+      "kind": "feature",
+      "text": "iOS app shows its own native sign-in screen instead of a browser pop-up"
+    },
+    {
+      "kind": "feature",
+      "text": "Users can share content directly from the app via the system share sheet"
+    },
+    {
+      "kind": "feature",
+      "text": "App can prompt users for an App Store rating at the right moment"
+    },
+    {
+      "kind": "improvement",
+      "text": "Haptic feedback has more varieties and responds more smoothly"
+    },
+    {
+      "kind": "improvement",
+      "text": "App now reports whether it was installed from the App Store or TestFlight"
+    }
+  ],
+  "breaking": []
+}
