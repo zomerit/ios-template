@@ -13,7 +13,7 @@ Swift only; no packages, no Node.
 | `bootstrap.sh`       | Install into `<project>/ios` from `IOS_*` env vars                      |
 | `upgrade.sh`         | 3-way merge of template changes (same script as the other templates)    |
 | `scripts/smoke.sh`   | Bootstrap a copy and build it for the simulator (macOS only)            |
-| `.claude/ios.md`     | Conventions for the agent (synced from the sapilon repo at release)     |
+| `.claude/ios.md`     | Conventions for the coding agent, refreshed at each release             |
 
 ## Bootstrap
 
@@ -42,5 +42,17 @@ token) is handed back to the page, which completes PKCE as in a browser.
 
 ## Release
 
-Part of the lockstep platform release (`scripts/release-templates.sh` in the sapilon repo).
-`scripts/smoke.sh` runs where Xcode exists and is skipped elsewhere.
+Released in lockstep with `api-template`, `web-template` and `workspace-template` — every
+template carries the same platform tag. `scripts/smoke.sh` runs where Xcode exists and is
+skipped elsewhere.
+
+## Contributing
+
+Bug reports and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for how
+these templates are built and merged downstream, [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+for how we treat each other, and [SECURITY.md](SECURITY.md) for reporting a vulnerability
+privately.
+
+## License
+
+[MIT](LICENSE) — use it for anything, including commercially. No warranty.

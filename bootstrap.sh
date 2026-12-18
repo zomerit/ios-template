@@ -40,7 +40,7 @@ mkdir -p "$TARGET"
 # ── copy the template (template-maintenance files excluded) ─────────────────
 git -C "$TMPL" ls-files | while IFS= read -r f; do
   case "$f" in
-    bootstrap.sh|upgrade.sh|.templateignore|.base-version|README.md|scripts/*) continue ;;
+    bootstrap.sh|upgrade.sh|.templateignore|.base-version|LICENSE|CONTRIBUTING.md|SECURITY.md|CODE_OF_CONDUCT.md|README.md|scripts/*) continue ;;
   esac
   mkdir -p "$TARGET/$(dirname "$f")"
   cp "$TMPL/$f" "$TARGET/$f"
