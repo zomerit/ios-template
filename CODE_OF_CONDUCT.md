@@ -25,7 +25,7 @@ and code review — and in public spaces when someone is representing the projec
 ## Reporting
 
 Report a concern privately via the repository's
-[Security tab](https://github.com/farhadjalali/ios-template/security/advisories/new) (*Report a vulnerability*
+[Security tab](https://github.com/zomerit/ios-template/security/advisories/new) (*Report a vulnerability*
 opens a private channel to the maintainers and is appropriate for conduct reports too).
 Reports are handled confidentially.
 

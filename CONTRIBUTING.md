@@ -9,7 +9,7 @@ only — no packages, no Node.**
 Requires macOS and Xcode.
 
 ```bash
-git clone https://github.com/farhadjalali/ios-template.git
+git clone https://github.com/zomerit/ios-template.git
 cd ios-template
 IOS_BUNDLE_ID=com.example.dev IOS_DISPLAY_NAME="Dev" IOS_WEB_HOST=example.com \
 IOS_URL_SCHEME=dev ./bootstrap.sh /tmp/ios-dev

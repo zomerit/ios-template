@@ -5,7 +5,7 @@
 **Please do not open a public issue for a security problem.**
 
 Report it privately through GitHub: go to the
-[Security tab](https://github.com/farhadjalali/ios-template/security/advisories/new) and choose
+[Security tab](https://github.com/zomerit/ios-template/security/advisories/new) and choose
 *Report a vulnerability*. That opens a private advisory visible only to you and the
 maintainers.
 
