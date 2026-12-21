@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": "v2.149",
+  "released": "2026-12-21",
+  "impact": "internal",
+  "title": "Internal Documentation Housekeeping",
+  "summary": "An internal developer guidance document was updated to reflect the correct company name.",
+  "highlights": [
+    {
+      "kind": "improvement",
+      "text": "Internal developer docs now correctly reference the current company name."
+    }
+  ],
+  "breaking": []
+}
