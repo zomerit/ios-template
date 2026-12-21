@@ -29,7 +29,7 @@ ios/
 ```
 
 - **Edit only under `App/`.** `App.xcodeproj`, `Config/` and the asset catalogue's artwork are
-  owned by Sapilon and the owner; a change there is a request to the iOS App page, not an edit.
+  owned by Zomerit and the owner; a change there is a request to the iOS App page, not an edit.
 - **No dependencies.** No Swift packages, no CocoaPods, no scripts in the build. Apple frameworks
   only. A capability that needs a package needs a template change first — flag it.
 - A new capability is one file in `Capabilities/`, one `case` in `NativeBridge.dispatch`, its name in
